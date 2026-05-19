@@ -16,6 +16,10 @@
         background: #ffffff;
       }
 
+      @page {
+        margin: 16px;
+      }
+
       .page {
         padding: 32px;
       }
@@ -69,6 +73,73 @@
       .content pre code {
         background: transparent;
         padding: 0;
+      }
+
+      .content table {
+        width: 100%;
+        margin: 20px 0;
+        border-collapse: separate;
+        border-spacing: 0;
+        border: 1px solid #cbd5e1;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .content thead {
+        display: table-header-group;
+      }
+
+      .content tbody {
+        display: table-row-group;
+      }
+
+      .content tr,
+      .content th,
+      .content td {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .content thead th {
+        background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+        color: #0f172a;
+        font-weight: 700;
+        text-align: left;
+      }
+
+      .content th,
+      .content td {
+        padding: 12px 14px;
+        border-right: 1px solid #e2e8f0;
+        border-bottom: 1px solid #e2e8f0;
+        vertical-align: top;
+      }
+
+      .content tr:nth-child(even) td {
+        background: #f8fafc;
+      }
+
+      .content tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .content th:last-child,
+      .content td:last-child {
+        border-right: 0;
+      }
+
+      .content td p,
+      .content th p {
+        margin: 0;
+      }
+
+      .content table p,
+      .content table ul,
+      .content table ol {
+        margin: 0;
       }
     </style>
   </head>

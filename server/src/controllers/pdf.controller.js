@@ -4,7 +4,7 @@ import { renderPdfHtml } from '../services/template.service.js';
 
 export const createPdfFromMarkdown = async (req, res) => {
     try {
-        const { title = 'Document', markdown = '' } = req.body ?? {};
+        const { title = 'Document', markdown = '', orientation = 'portrait' } = req.body ?? {};
 
         if (!markdown.trim()) {
             return res.status(400).json({ message: 'Markdown content is required.' });
@@ -12,7 +12,7 @@ export const createPdfFromMarkdown = async (req, res) => {
 
         const contentHtml = markdownToHtml(markdown);
         const renderedHtml = await renderPdfHtml({ title, contentHtml });
-        const pdfBuffer = await generatePdfBuffer(renderedHtml);
+        const pdfBuffer = await generatePdfBuffer(renderedHtml, { orientation });
 
         res.setHeader('Content-Type', 'application/pdf');
         res.setHeader('Content-Disposition', `attachment; filename="${sanitizeFileName(title)}.pdf"`);

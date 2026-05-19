@@ -1,5 +1,8 @@
 import { marked } from 'marked'
 import { useState } from 'react'
+import './App.css'
+
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'
 
 const initialMarkdown = `# Markdown to PDF
 
@@ -17,6 +20,7 @@ marked.setOptions({ breaks: true })
 function App() {
   const [title, setTitle] = useState('Markdown to PDF')
   const [markdown, setMarkdown] = useState(initialMarkdown)
+  const [orientation, setOrientation] = useState('portrait')
   const [isExporting, setIsExporting] = useState(false)
   const [error, setError] = useState('')
 
@@ -27,12 +31,12 @@ function App() {
     setIsExporting(true)
 
     try {
-      const response = await fetch('http://localhost:3001/api/pdf', {
+      const response = await fetch(`${apiBaseUrl.replace(/\/$/, '')}/api/pdf`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ title, markdown }),
+        body: JSON.stringify({ title, markdown, orientation }),
       })
 
       if (!response.ok) {
@@ -90,6 +94,19 @@ function App() {
               placeholder="My document"
             />
 
+            <label htmlFor="orientation" className="mb-2 text-sm font-medium text-slate-300">
+              Page orientation
+            </label>
+            <select
+              id="orientation"
+              value={orientation}
+              onChange={(event) => setOrientation(event.target.value)}
+              className="mb-4 rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-sm text-white outline-none ring-0 focus:border-cyan-400"
+            >
+              <option value="portrait">Portrait</option>
+              <option value="landscape">Landscape</option>
+            </select>
+
             <label htmlFor="markdown" className="mb-2 text-sm font-medium text-slate-300">
               Markdown editor
             </label>
@@ -102,14 +119,17 @@ function App() {
             />
           </div>
 
-          <div className="rounded-3xl border border-white/10 bg-white p-4 text-slate-900 shadow-xl shadow-slate-950/30">
-            <div className="mb-4 border-b border-slate-200 pb-3">
-              <p className="text-sm font-medium uppercase tracking-[0.25em] text-slate-500">Live Preview</p>
+          <div className="preview-panel rounded-3xl border border-white/10 bg-white p-4 text-slate-900 shadow-xl shadow-slate-950/30">
+            <div className="mb-4 flex items-end justify-between gap-4 border-b border-slate-200 pb-3">
+              <div>
+                <p className="text-sm font-medium uppercase tracking-[0.25em] text-slate-500">Live Preview</p>
+                <p className="mt-1 text-xs text-slate-400">Styled like the exported document</p>
+              </div>
+              <span className="hidden rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-500 md:inline-flex">
+                Markdown render
+              </span>
             </div>
-            <article
-              className="prose max-w-none prose-headings:font-semibold prose-a:text-cyan-700 prose-code:rounded prose-code:bg-slate-100 prose-code:px-1 prose-code:py-0.5 prose-pre:bg-slate-950 prose-pre:text-slate-100"
-              dangerouslySetInnerHTML={{ __html: previewHtml }}
-            />
+            <article className="markdown-preview" dangerouslySetInnerHTML={{ __html: previewHtml }} />
           </div>
         </section>
       </div>
